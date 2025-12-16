@@ -17,6 +17,5 @@ public class Movie extends BaseEntity {
     private String genre;
     private int durationMinutes;
 
-    // Lista transiente para exibição (não persistida na tabela movie)
     private List<Session> sessions;
 }

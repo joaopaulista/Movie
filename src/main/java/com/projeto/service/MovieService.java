@@ -1,6 +1,7 @@
 package com.projeto.service;
 
 import com.projeto.model.Movie;
+import com.projeto.repository.GenericRepository;
 import com.projeto.repository.MovieRepository;
 import com.projeto.repository.SessionRepository;
 
@@ -9,7 +10,8 @@ import java.util.List;
 import java.util.Optional;
 
 public class MovieService {
-    private final MovieRepository movieRepository = new MovieRepository();
+    private final GenericRepository<Movie> movieRepository = new MovieRepository();
+
     private final SessionRepository sessionRepository = new SessionRepository();
 
     public Movie createMovie(Movie movie) throws SQLException {
@@ -25,7 +27,6 @@ public class MovieService {
 
     public Optional<Movie> getMovieById(Long id) throws SQLException {
         Optional<Movie> movieOpt = movieRepository.findById(id);
-        // Regra de Negócio: Se encontrou o filme, carrega as sessões (Eager Loading manual)
         if (movieOpt.isPresent()) {
             Movie movie = movieOpt.get();
             movie.setSessions(sessionRepository.findByMovieId(id));

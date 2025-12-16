@@ -15,7 +15,7 @@ public class SessionService {
         if (session.getMovieId() == null) {
             throw new IllegalArgumentException("Movie ID is required");
         }
-        // Regra de negócio: Verificar se o filme existe antes de criar sessão
+
         if (movieRepository.findById(session.getMovieId()).isEmpty()) {
             throw new IllegalArgumentException("Invalid Movie ID: Movie not found");
         }
